@@ -104,7 +104,7 @@ const gridCardVariants = {
 export const ProjectSection = () => {
   return (
     <div
-      className="lg:mt-20 mt-10 py-10 px-4 md:px-16 lg:px-24 bg-zinc-50"
+      className="lg:mt-20 mt-10 pt-10 pb-16 md:pb-24 px-4 md:px-16 lg:px-24 bg-zinc-50"
       id="projects"
     >
       <motion.h2
@@ -138,7 +138,7 @@ export const ProjectSection = () => {
       </motion.div>
 
       {/* everything else */}
-      <h3 className="mt-14 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
+      <h3 className="mt-16 md:mt-20 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
         More projects
       </h3>
       <motion.div

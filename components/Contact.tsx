@@ -55,7 +55,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto w-full max-w-6xl px-4 md:px-8 pt-24 md:pt-36"
+      className="mx-auto w-full max-w-6xl px-4 md:px-8 pt-28 md:pt-44"
     >
       <motion.div
         initial="hidden"

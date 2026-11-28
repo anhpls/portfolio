@@ -77,7 +77,7 @@ export default function UnderTheHood() {
   };
 
   return (
-    <div className="mt-6 grid grid-cols-1 overflow-hidden rounded-3xl border border-stone-200 bg-white lg:grid-cols-2">
+    <div className="mt-8 md:mt-10 grid grid-cols-1 overflow-hidden rounded-3xl border border-stone-200 bg-white lg:grid-cols-2">
       {/* the stack */}
       <div
         className="flex h-[340px] items-center justify-center border-b border-stone-200 bg-stone-50 sm:h-[420px] lg:border-b-0 lg:border-r"

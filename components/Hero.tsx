@@ -68,7 +68,7 @@ const Hero = ({
           initial={hasAnimated ? false : { opacity: 0, y: 16 }}
           animate={animate}
           transition={transition}
-          className="z-10 mt-8 flex max-w-[720px] flex-col gap-7 text-lg leading-[1.65] text-neutral-500 xl:text-xl"
+          className="z-10 mt-8 flex max-w-[720px] flex-col gap-7 text-base leading-[1.65] text-neutral-500 xl:text-lg"
         >
           <p>
             I'm a software engineer who builds across the entire stack, from
