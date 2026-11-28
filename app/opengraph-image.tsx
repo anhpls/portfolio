@@ -23,7 +23,7 @@ export default async function Image() {
     readFile(join(root, "app/fonts/Inter-ExtraBold.woff")),
     readFile(join(root, "public/images/og-portrait.png")),
   ]);
-  const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
+  const portraitSrc = `data:image/png;base64,${portrait.toString("base64")}`;
 
   return new ImageResponse(
     <div

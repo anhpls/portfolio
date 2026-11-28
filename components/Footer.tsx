@@ -21,7 +21,7 @@ const Footer: FC = () => {
 
   return (
     <footer className="mx-auto mt-40 md:mt-48 w-full max-w-6xl px-4 md:px-8">
-      <div className="flex flex-col items-center gap-4 border-t border-stone-200 pb-16 pt-8 text-[13px] text-stone-500 md:flex-row md:justify-between">
+      <div className="flex flex-col items-center gap-4 border-t border-stone-200 pb-32 pt-8 text-[13px] md:pb-16 text-stone-500 md:flex-row md:justify-between">
         <span>Designed & Coded by Anh Huynh © {new Date().getFullYear()}</span>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {sections.map((s) => (

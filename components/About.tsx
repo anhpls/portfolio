@@ -5,6 +5,7 @@ import {
   motion,
   useInView,
   useScroll,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -179,6 +180,35 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   </p>
 );
 
+// A section title that fills in with ink, left to right, as it scrolls up to you.
+const TracedTitle = ({ children }: { children: React.ReactNode }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.85", "start 0.45"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  // the gradient is 2.2x the text width: ink on the left, pale on the right, soft edge between.
+  // at 100% only pale shows, at 0% only ink shows, so the last letter ends fully filled.
+  const position = useTransform(fill, (v) => `${(1 - v) * 100}% 0`);
+
+  return (
+    <motion.span
+      ref={ref}
+      style={{
+        backgroundImage: "linear-gradient(to right, #1C1917 46%, #D6D3D1 54%)",
+        backgroundSize: "220% 100%",
+        backgroundPosition: reduceMotion ? "0% 0" : position,
+      }}
+      // padding keeps descenders like the "g" inside the painted area
+      className="-mb-[0.15em] inline-block bg-clip-text pb-[0.15em] text-transparent"
+    >
+      {children}
+    </motion.span>
+  );
+};
+
 const Reveal = ({
   id,
   children,
@@ -219,13 +249,6 @@ const About = () => {
   };
   const [picked, setPicked] = useState<string | null>(null);
 
-  // thin progress bar for how far through the about section user scrolled
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-
   // Fade the pinned portrait and menu out as About ends, before Experience comes in.
   // Fade the pinned portrait and menu out only once the last section (Outside of code)
   // has almost left the top of the screen, so they never leave while it's still readable.
@@ -235,12 +258,6 @@ const About = () => {
     offset: ["end 0.3", "end 0.05"],
   });
   const asideOpacity = useTransform(endProgress, [0, 1], [1, 0]);
-  // The bar fades in as About starts and fades out on the same cue as the portrait
-  // and menu, so it stays visible through Outside of code.
-  const barOpacity = useTransform(
-    [scrollYProgress, endProgress],
-    ([start, end]: number[]) => Math.min(start / 0.02, 1) * (1 - end),
-  );
 
   // highlight the section you're currently reading in the side menu.
   useEffect(() => {
@@ -264,14 +281,8 @@ const About = () => {
     <div
       ref={containerRef}
       id="about"
-      className="relative font-sans mt-10 md:mt-24 lg:mt-36"
+      className="relative font-sans mt-2 md:mt-6 lg:mt-8"
     >
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: progress, opacity: barOpacity }}
-        className="sticky top-0 z-[60] h-[3px] origin-left bg-orange-600"
-      />
-
       <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-4 md:px-12 xl:px-28">
         {/* pinned portrait and section menu */}
         <motion.aside
@@ -357,7 +368,7 @@ const About = () => {
           <Reveal id="about-skills">
             <Label>Skills</Label>
             <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
-              The tools I reach for
+              <TracedTitle>The tools I reach for</TracedTitle>
             </h3>
             <p className="-mt-2 text-sm text-stone-600">
               Tap a skill to see where I&apos;ve used it.
@@ -425,7 +436,7 @@ const About = () => {
           <Reveal id="about-education">
             <Label>Education</Label>
             <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
-              Where I've studied
+              <TracedTitle>Where I've studied</TracedTitle>
             </h3>
             <div>
               {education.map(({ school, degree, detail }, i) => {
@@ -458,7 +469,7 @@ const About = () => {
           <Reveal id="about-coursework">
             <Label>Coursework</Label>
             <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
-              The foundations
+              <TracedTitle>The foundations</TracedTitle>
             </h3>
             <div className="flex flex-wrap gap-2.5">
               {coursework.map((course) => (
@@ -475,7 +486,7 @@ const About = () => {
           <Reveal id="about-outside">
             <Label>Outside of code</Label>
             <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
-              When I&apos;m not building
+              <TracedTitle>When I&apos;m not building</TracedTitle>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {interests.map(({ label, Icon, note }) => (

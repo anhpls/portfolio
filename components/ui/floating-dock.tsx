@@ -6,16 +6,9 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { IconLayoutNavbarCollapse } from "@tabler/icons-react";
-import {
-  AnimatePresence,
-  MotionValue,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 export const FloatingDock = ({
   items,
@@ -89,6 +82,8 @@ const FloatingDockMobile = ({
   );
 };
 
+// Desktop dock: a shallow tray pressed into the page, in the page's own color.
+// Hovering an icon raises it out of the tray and tints it orange; nothing else changes size.
 const FloatingDockDesktop = ({
   items,
   className,
@@ -96,108 +91,48 @@ const FloatingDockDesktop = ({
   items: { title: string; icon: React.ReactNode; href: string }[];
   className?: string;
 }) => {
-  let mouseX = useMotionValue(Infinity);
   return (
-    <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
+    <nav
+      aria-label="Links"
       className={cn(
-        "mx-auto hidden md:flex h-16 gap-4 items-end  rounded-2xl bg-neutral-50 dark:bg-neutral-200 px-4 pb-3",
+        "mx-auto hidden md:flex h-[76px] items-center gap-2.5 rounded-full bg-[#F4F4F3] px-3 shadow-[inset_3px_3px_8px_rgba(28,25,23,0.09),inset_-3px_-3px_8px_rgba(255,255,255,0.95)]",
         className
       )}
     >
       {items.map((item) => (
-        <IconContainer mouseX={mouseX} key={item.title} {...item} />
+        <IconContainer key={item.title} {...item} />
       ))}
-    </motion.div>
+    </nav>
   );
 };
 
 function IconContainer({
-  mouseX,
   title,
   icon,
   href,
 }: {
-  mouseX: MotionValue;
   title: string;
   icon: React.ReactNode;
   href: string;
 }) {
-  let ref = useRef<HTMLDivElement>(null);
-
-  let distance = useTransform(mouseX, (val) => {
-    let bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-
-    return val - bounds.x - bounds.width / 2;
-  });
-
-  let widthTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
-  let heightTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
-
-  let widthTransformIcon = useTransform(distance, [-150, 0, 150], [20, 40, 20]);
-  let heightTransformIcon = useTransform(
-    distance,
-    [-150, 0, 150],
-    [20, 40, 20]
-  );
-
-  let width = useSpring(widthTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-  let height = useSpring(heightTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  let widthIcon = useSpring(widthTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-  let heightIcon = useSpring(heightTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  const [hovered, setHovered] = useState(false);
-
+  const external = href.startsWith("http");
   return (
     <Link
       href={href}
-      target={href.startsWith("http") ? "_blank" : "_self"}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      target={external ? "_blank" : "_self"}
+      rel={external ? "noopener noreferrer" : undefined}
+      aria-label={title}
+      className="group relative flex h-[54px] w-[54px] items-center justify-center rounded-full text-stone-500 transition-all duration-[250ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:bg-zinc-50 hover:text-orange-600 hover:shadow-[3px_3px_7px_rgba(28,25,23,0.10),-3px_-3px_7px_rgba(255,255,255,0.95)] focus-visible:bg-zinc-50 focus-visible:text-orange-600 focus-visible:shadow-[3px_3px_7px_rgba(28,25,23,0.10),-3px_-3px_7px_rgba(255,255,255,0.95)] focus-visible:outline-none"
     >
-      <motion.div
-        ref={ref}
-        style={{ width, height }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="aspect-square rounded-full bg-zinc-200 dark:bg-neutral-300 flex items-center justify-center relative"
+      <span className="flex h-[25px] w-[25px] items-center justify-center [&>svg]:h-full [&>svg]:w-full">
+        {icon}
+      </span>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-stone-900 px-2.5 py-1 text-[12.5px] font-semibold text-white opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
       >
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              initial={{ opacity: 0, y: 10, x: "-50%" }}
-              animate={{ opacity: 1, y: 0, x: "-50%" }}
-              exit={{ opacity: 0, y: 2, x: "-50%" }}
-              className="px-2 py-0.5 whitespace-pre rounded-md bg-gray-100 border dark:bg-neutral-800 dark:border-neutral-900 dark:text-white border-gray-200 text-neutral-700 absolute left-1/2 -translate-x-1/2 -top-8 w-fit text-xs"
-            >
-              {title}
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <motion.div
-          style={{ width: widthIcon, height: heightIcon }}
-          className="flex items-center justify-center"
-        >
-          {icon}
-        </motion.div>
-      </motion.div>
+        {title}
+      </span>
     </Link>
   );
 }

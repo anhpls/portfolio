@@ -31,7 +31,7 @@ const Hero = ({
   }, []);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-12 content-center z-20 min-h-[100svh] pt-20 pb-10">
+    <div className="grid grid-cols-1 sm:grid-cols-12 content-center z-20 min-h-[100svh] pt-20 pb-24 lg:pb-32">
       {/* intro */}
       <div className="col-span-7 place-self-center text-center sm:text-left">
         <motion.h1
