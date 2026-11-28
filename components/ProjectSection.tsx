@@ -90,7 +90,7 @@ const cardVariants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-// The "More projects" grid: cards fade in one after another, left to right.
+// stagger more projects cards
 const gridVariants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.15 } },
@@ -117,7 +117,7 @@ export const ProjectSection = () => {
         See What I&apos;m Building
       </motion.h2>
 
-      {/* Featured: what I'm working on now */}
+      {/* featured: what im working on now */}
       <motion.div
         variants={cardVariants}
         initial="hidden"
@@ -127,7 +127,7 @@ export const ProjectSection = () => {
         <FeaturedProject {...featured} />
       </motion.div>
 
-      {/* Under the hood: how each project is built */}
+      {/* under the hood: how each project is built */}
       <motion.div
         variants={cardVariants}
         initial="hidden"
@@ -137,7 +137,7 @@ export const ProjectSection = () => {
         <UnderTheHood />
       </motion.div>
 
-      {/* Everything else */}
+      {/* everything else */}
       <h3 className="mt-14 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
         More projects
       </h3>
