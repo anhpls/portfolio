@@ -43,7 +43,7 @@ const Hero = ({
               transition: { staggerChildren: 0.14, delayChildren: 0.08 },
             },
           }}
-          className="ml-16 md:ml-0 font-semibold text-stone-900 text-5xl sm:text-6xl lg:text-7xl 2xl:text-[88px] leading-[1.02] tracking-[-0.03em]"
+          className="font-semibold text-stone-900 text-5xl sm:text-6xl lg:text-7xl 2xl:text-[88px] leading-[1.02] tracking-[-0.03em]"
         >
           {introWords.map((word, i) => (
             <React.Fragment key={word.text}>
