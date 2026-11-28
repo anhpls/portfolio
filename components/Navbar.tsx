@@ -7,6 +7,7 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import MobileMenu from "./MobileMenu";
 import { motion } from "framer-motion";
 import { animateScroll } from "react-scroll";
+import { RESUME_URL } from "@/lib/site";
 
 const navTabs = [
   {
@@ -25,12 +26,16 @@ const navTabs = [
     title: "Projects",
     path: "projects",
   },
+  {
+    title: "Contact",
+    path: "contact",
+  },
 ];
 
 const Navbar = ({
   initial = { opacity: 0, y: -50 },
   animate = { opacity: 1, y: 0 },
-  transition = { duration: 1, delay: 4.5, ease: "easeInOut" },
+  transition = { duration: 0.8, delay: 1.5, ease: "easeInOut" },
 }) => {
   const [navbarOpen, setNavBarOpen] = useState(false);
 
@@ -89,6 +94,16 @@ const Navbar = ({
                 )}
               </li>
             ))}
+            <li>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-mt-2 mb-2 block rounded-full border border-stone-900 px-4 py-1.5 text-sm font-semibold text-stone-900 transition-colors duration-150 hover:bg-stone-900 hover:text-white"
+              >
+                Resume
+              </a>
+            </li>
           </ul>
         </div>
         {navbarOpen ? <MobileMenu links={navTabs} /> : null}

@@ -1,170 +1,145 @@
 "use client";
-import React, { useState } from "react";
-import ProjectCards from "./ProjectCards";
-import { ProjectTagButtons } from "./ProjectTagButtons";
+import React from "react";
 import { motion } from "framer-motion";
+import ProjectCards, { ProjectCardsProps } from "./ProjectCards";
+import FeaturedProject, { FeaturedProjectProps } from "./FeaturedProject";
+
+// what i'm working on right now
+const featured: FeaturedProjectProps = {
+  title: "Tapstack",
+  category: "iOS app & Analytics Dashboard",
+  tagline:
+    "Every membership, stamp card and reward in one stack, plus a complete loyalty program for small shops with no app to build.",
+  tech: ["SwiftUI", "Supabase", "PostgreSQL", "VisionKit"],
+  highlights: [
+    "Balances derived from a ledger of stamp records",
+    "Business rules enforced inside the database",
+    "Redemption codes that screenshots can't replay",
+  ],
+  imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
+  gitUrl: "https://github.com/anhpls/tapstack",
+};
+
+const projects: (ProjectCardsProps & { id: number })[] = [
+  {
+    id: 1,
+    title: "Vexilo",
+    category: "Backend",
+    tagline: "A task queue that recovers from failure on its own.",
+    tech: ["FastAPI", "Redis", "PostgreSQL"],
+    highlights: [
+      "Automatic retries for failed jobs",
+      "Failure recovery across workers",
+      "Live monitoring of every task",
+    ],
+    imgUrl: "/images/vexilo/pic.png",
+    gitUrl: "https://github.com/anhpls/vexilo",
+  },
+  {
+    id: 2,
+    title: "AristoVLT",
+    category: "Web",
+    tagline: "A full e-commerce platform for a high end streetwear brand.",
+    tech: ["Next.js", "Stripe", "Supabase"],
+    highlights: [
+      "Stripe payments and customer accounts",
+      "Dynamic product pages",
+      "Automated order emails",
+    ],
+    imgUrl: "/images/aristovlt/ss4.png",
+    imgPosition: "center",
+    gitUrl: "https://github.com/anhpls/aristovlt",
+    pageUrl: "https://aristovlt.vercel.app/",
+  },
+  {
+    id: 3,
+    title: "RecipeBook",
+    category: "Web",
+    tagline: "Save, organize and browse recipes in one clean place.",
+    tech: ["JavaScript", "HTML", "CSS"],
+    highlights: [
+      "Ingredient lists and step-by-step views",
+      "Fast search across saved recipes",
+      "Clean, focused reading layout",
+    ],
+    imgUrl: "/images/recipebook/ss2.png",
+    imgPosition: "center",
+    gitUrl: "https://github.com/anhpls/recipebook",
+    pageUrl: "https://anhpls.github.io/recipebook/",
+  },
+  {
+    id: 4,
+    title: "MichelinCatStar",
+    category: "Game",
+    tagline: "An idle RPG where chef cats cook their way up.",
+    tech: ["Game design", "Idle systems"],
+    highlights: [
+      "Battles for rare ingredients",
+      "Crafting and kitchen upgrades",
+      "Offline progress across themed maps",
+    ],
+    imgUrl: "/images/meowstrycatstar/1.PNG",
+    imgPosition: "center",
+    gitUrl: "https://github.com/anhpls/michelincatstar",
+  },
+];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+// The "More projects" grid: cards fade in one after another, left to right.
+const gridVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.15 } },
+};
+
+const gridCardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
 
 export const ProjectSection = () => {
-  const [tag, setTag] = useState("All");
-  interface ProjectDetail {
-    id: number;
-    title: string;
-    description: string;
-    image: string;
-    gitUrl: string;
-    pageUrl: string;
-    tag: string[];
-    livePreview: boolean;
-  }
-
-  const projectDetails: ProjectDetail[] = [
-    {
-      id: 1,
-      title: "Vexilo",
-      description:
-        "A distributed task queue system with automatic retries, failure recovery, and live monitoring. Built with FastAPI, Redis, and PostgreSQL.",
-      image: "/images/vexilo/pic.png",
-      gitUrl: "https://github.com/anhpls/vexilo",
-      pageUrl: "#",
-      tag: ["Web", "All"],
-      livePreview: false,
-    },
-    {
-      id: 2,
-      title: "AristoVLT",
-      description:
-        "A sleek and scalable e-commerce platform built for a premium streetwear brand. Developed with Next.js and Tailwind CSS, it features dynamic product rendering, smooth animations, and a seamless user experience. Optimized for performance, accessibility, and future scalability.",
-      image: "/images/aristovlt/ss4.png",
-      gitUrl: "https://github.com/anhpls/aristovlt",
-      pageUrl: "https://aristovlt.vercel.app/",
-      tag: ["Web", "All"],
-      livePreview: true,
-    },
-    {
-      id: 3,
-      title: "Portfolio",
-      description:
-        "My portfolio showcasing web development, game design, and creative projects. Built with Next.js and Tailwind CSS, it features smooth animations, dynamic project displays, and a sleek UI.",
-      image: "/images/portfolio/ss.png",
-      gitUrl: "https://github.com/anhpls/portfolio",
-      pageUrl: "#",
-      tag: ["Web", "All"],
-      livePreview: true,
-    },
-    {
-      id: 4,
-      title: "RecipeBook",
-      description:
-        "A user-friendly web app that lets you save, organize, and browse recipes effortlessly. Designed for home cooks and food enthusiasts, it features a clean UI for quick access to favorite dishes, ingredient lists, and step-by-step instructions. Whether you’re meal planning or discovering new recipes, Recipe Book makes cooking easier and more enjoyable! 🍽️📖✨",
-      image: "/images/recipebook/ss2.png",
-      gitUrl: "https://github.com/anhpls/recipebook",
-      pageUrl: "https://anhpls.github.io/recipebook/",
-      tag: ["Web", "All"],
-      livePreview: true,
-    },
-    {
-      id: 5,
-      title: "MichelinCatStar",
-      description:
-        "A charming idle RPG where adorable chef cats battle enemies to collect rare ingredients, craft gourmet dishes, and upgrade their kitchens. Players progress by mastering recipes, unlocking new skills, and exploring different themed maps while earning rewards even when offline. Inspired by MapleStory and Cats & Soup, the game blends cooking, combat, and strategy in a delightful, whimsical world. 🍜🐱✨",
-      image: "/images/meowstrycatstar/1.PNG",
-      gitUrl: "https://github.com/anhpls/michelincatstar",
-      pageUrl: "https://uniflo-beta.vercel.app/",
-      tag: ["Web", "All"],
-      livePreview: false,
-    },
-  ];
-
-  const handleTagChange = (newTag: string) => {
-    setTag(newTag);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.5,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-    whileinview: { opacity: 1, y: 0 },
-  };
-
-  const filteredProjects =
-    tag === "All"
-      ? projectDetails
-      : projectDetails.filter((project) => project.tag.includes(tag));
-
   return (
     <div
-      className="lg:mt-20 mt-10 py-10 px-4 md:px-16 lg:px-32 bg-zinc-50"
+      className="lg:mt-20 mt-10 py-10 px-4 md:px-16 lg:px-24 bg-zinc-50"
       id="projects"
     >
-      <motion.div
+      <motion.h2
         initial={{ opacity: 0, y: 70 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
         viewport={{ once: true }}
-        className="text-3xl font-bold text-center mb-1"
+        className="text-3xl font-bold text-center mb-10"
       >
-        See What I'm Building
-      </motion.div>
-      {/* <motion.div
-        initial={{ opacity: 0, y: 70 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-        className="text-zinc-500 font-sans font-semibold flex flex-row justify-center items-center gap-4 text-md"
-      >
-        <ProjectTagButtons
-          onClick={handleTagChange}
-          name="All"
-          isActive={tag === "All"}
-        />
-        <ProjectTagButtons
-          onClick={handleTagChange}
-          name="Web"
-          isActive={tag === "Web"}
-        />
-        <ProjectTagButtons
-          onClick={handleTagChange}
-          name="Mobile"
-          isActive={tag === "Mobile"}
-        />
-      </motion.div> */}
+        See What I&apos;m Building
+      </motion.h2>
+
+      {/* Featured: what I'm working on now */}
       <motion.div
-        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-16 p-10"
-        variants={containerVariants}
+        variants={cardVariants}
         initial="hidden"
-        animate="show"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
       >
-        {filteredProjects.map((project) => (
-          <motion.div
-            key={project.id}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.5 }}
-            className={`transition-opacity duration-300 ${
-              tag === "All" || project.tag.includes(tag)
-                ? "opacity-100 block"
-                : "opacity-0 hidden"
-            }`}
-          >
-            <ProjectCards
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              tags={project.tag}
-              gitUrl={project.gitUrl}
-              pageUrl={project.pageUrl}
-              livePreview={project.livePreview}
-            />
+        <FeaturedProject {...featured} />
+      </motion.div>
+
+      {/* Everything else */}
+      <h3 className="mt-14 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
+        More projects
+      </h3>
+      <motion.div
+        className="grid gap-6 md:grid-cols-2 xl:grid-cols-4"
+        variants={gridVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+      >
+        {projects.map(({ id, ...project }) => (
+          <motion.div key={id} variants={gridCardVariants} className="h-full">
+            <ProjectCards {...project} />
           </motion.div>
         ))}
       </motion.div>

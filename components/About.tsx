@@ -1,222 +1,498 @@
 "use client";
-import React, { useTransition, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import TabButton from "./TabButton";
-import { motion } from "framer-motion";
+import { motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  IconArrowDown,
+  IconBike,
+  IconBarbell,
+  IconDeviceGamepad2,
+} from "@tabler/icons-react";
+
+const skills = [
+  {
+    group: "Languages",
+    items: [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Swift",
+      "C/C++",
+      "Java",
+      "SQL",
+      "HTML/CSS",
+      "x86 Assembly",
+    ],
+  },
+  {
+    group: "Frameworks",
+    items: [
+      "Next.js",
+      "React",
+      "Node.js",
+      "SwiftUI",
+      "FastAPI",
+      "Tailwind CSS",
+      "Playwright",
+    ],
+  },
+  {
+    group: "Data and Infrastructure",
+    items: ["PostgreSQL", "Redis", "Supabase", "Prisma", "Docker", "REST APIs"],
+  },
+  {
+    group: "Tools",
+    items: ["Git", "Vercel", "n8n", "Jira", "Notion"],
+  },
+];
+
+// where each skill shows up
+const usedIn: { name: string; skills: string[] }[] = [
+  {
+    name: "Tapstack",
+    skills: ["Swift", "SwiftUI", "SQL", "PostgreSQL", "Supabase", "Git"],
+  },
+  {
+    name: "Vexilo",
+    skills: [
+      "Python",
+      "FastAPI",
+      "Redis",
+      "PostgreSQL",
+      "SQL",
+      "Docker",
+      "REST APIs",
+      "Git",
+    ],
+  },
+  {
+    name: "AristoVLT",
+    skills: [
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "React",
+      "Node.js",
+      "Tailwind CSS",
+      "Supabase",
+      "Vercel",
+      "HTML/CSS",
+      "REST APIs",
+      "Git",
+      "Prisma",
+    ],
+  },
+  { name: "RecipeBook", skills: ["JavaScript", "HTML/CSS", "Git"] },
+  {
+    name: "Tag-N-Trac",
+    skills: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Playwright",
+      "Supabase",
+      "n8n",
+      "REST APIs",
+      "Git",
+      "Jira",
+      "Notion",
+    ],
+  },
+  {
+    name: "Coursework",
+    skills: ["C/C++", "Java", "x86 Assembly", "Python", "SQL"],
+  },
+];
+
+const matchesFor = (skill: string) =>
+  usedIn
+    .filter((place) => place.skills.includes(skill))
+    .map((place) => place.name);
+
+const education = [
+  {
+    school: "Georgia Institute of Technology",
+    degree: "Master of Science, Computer Science",
+  },
+  {
+    school: "California State University, Channel Islands",
+    degree: "Bachelor of Science, Computer Science",
+  },
+  {
+    school: "San Diego State University (Open University)",
+    degree: "Coursework in Computer Science",
+    detail: "Algorithms · Computer Architecture · Operating Systems",
+  },
+  {
+    school: "California State University, Long Beach",
+    degree: "Bachelor of Fine Arts, Animation",
+  },
+];
+
+const coursework = [
+  "Data Structures in C++",
+  "Algorithms",
+  "Operating Systems",
+  "Computer Architecture",
+  "Computer System Security",
+  "Computer Organization & Assembly Language",
+  "Programming Languages",
+  "C/C++ Programming",
+  "Intermediate Java Programming",
+];
+
+const interests = [
+  {
+    label: "Mountain biking",
+    Icon: IconBike,
+    note: "Trails, climbs and the occasional crash.",
+  },
+  {
+    label: "Strength training",
+    Icon: IconBarbell,
+    note: "Where I've been working on maintaining consistency.",
+  },
+  {
+    label: "Competitive gaming",
+    Icon: IconDeviceGamepad2,
+    note: "Climbing the ranked systems of various games, typically reaching the diamond rank in each game.",
+  },
+];
+
+const sections = [
+  { id: "about-intro", label: "About" },
+  { id: "about-skills", label: "Skills" },
+  { id: "about-education", label: "Education" },
+  { id: "about-coursework", label: "Coursework" },
+  { id: "about-outside", label: "Outside of code" },
+];
+
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
+    {children}
+  </p>
+);
+
+const Reveal = ({
+  id,
+  children,
+  className = "",
+}: {
+  id: string;
+  children: React.ReactNode;
+  className?: string;
+}) => (
+  <motion.section
+    id={id}
+    initial={{ opacity: 0, y: 32 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.7, ease: "easeOut" }}
+    className={`scroll-mt-28 flex flex-col gap-5 ${className}`}
+  >
+    {children}
+  </motion.section>
+);
 
 const About = () => {
-  const [tab, setTab] = useState("skills");
-  const [isPending, moveTab] = useTransition();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLElement>(null);
+  const introInView = useInView(introRef, { once: true, amount: 0.3 });
+  const [current, setCurrent] = useState(sections[0].id);
 
-  interface TabData {
-    title: string;
-    id: string;
-    content: JSX.Element;
-  }
-
-  const TAB_DATA: TabData[] = [
-    {
-      title: "Skills",
-      id: "skills",
-      content: (
-        <ul>
-          <li className="text-zinc-700">
-            Languages
-            <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Python, C/C++, TypeScript, JavaScript, Java, HTML/CSS, Assembly
-              Language (x86)
-            </span>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            Frameworks and Libraries
-            <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Next.js, React.js, Node.js, TailwindCSS, Playwright
-            </span>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            Databases
-            <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              PostgreSQL, Redis, Docker, Prisma, RESTful APIs, Supabase
-            </span>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            Tools
-            <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Git, Jira, Notion, Vercel, n8n
-            </span>
-          </li>
-          <br />
-        </ul>
-      ),
-    },
-    {
-      title: "Education",
-      id: "education",
-      content: (
-        <ul>
-          <li className="text-zinc-70">
-            Georgia Institute of Technology <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Master of Science, Computer Science (Expected Dec 2029)
-            </span>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            California State University, Channel Islands <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Bachelor of Science, Computer Science (Expected Dec 2027)
-            </span>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            San Diego State University (Open University) <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Coursework in Computer Science
-            </span>
-            <ul className="text-sm text-zinc-500 font-normal list-disc pl-5 mt-1">
-              <li>Algorithms</li>
-              <li>Computer Architecture</li>
-              <li>Operating Systems</li>
-            </ul>
-          </li>
-          <br />
-          <li className="text-zinc-700">
-            California State University, Long Beach <br />
-            <span className="text-sm text-zinc-500 font-normal">
-              Bachelor of Fine Arts in Animation
-            </span>
-          </li>
-        </ul>
-      ),
-    },
-    {
-      title: "Coursework",
-      id: "coursework",
-      content: (
-        <div>
-          Relevant Coursework
-          <ul className="text-sm text-zinc-500 font-normal">
-            <li>Data Structures in C++</li>
-            <li>Algorithms</li>
-            <li>Operating Systems</li>
-            <li>Computer Architecture</li>
-            <li>Computer System Security</li>
-            <li>Computer Organization & Assembly Language</li>
-            <li>Programming Languages</li>
-            <li>C/C++ Programming</li>
-            <li>Intermediate Java Programming</li>
-          </ul>
-        </div>
-      ),
-    },
-    {
-      title: "Experience",
-      id: "experience",
-      content: (
-        <ul>
-          <li>#test</li>
-        </ul>
-      ),
-    },
-  ];
-
-  const handleTabChange = (id: string) => {
-    moveTab(() => {
-      setTab(id);
-    });
+  const lockRef = useRef(false);
+  const goTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    setCurrent(id);
+    lockRef.current = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      lockRef.current = false;
+    }, 900);
   };
+  const [picked, setPicked] = useState<string | null>(null);
+
+  // thin progress bar for how far through the about section user scrolled
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  // Fade the pinned portrait and menu out as About ends, before Experience comes in.
+  // Fade the pinned portrait and menu out only once the last section (Outside of code)
+  // has almost left the top of the screen, so they never leave while it's still readable.
+  const endRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: endProgress } = useScroll({
+    target: endRef,
+    offset: ["end 0.3", "end 0.05"],
+  });
+  const asideOpacity = useTransform(endProgress, [0, 1], [1, 0]);
+  // The bar fades in as About starts and fades out on the same cue as the portrait
+  // and menu, so it stays visible through Outside of code.
+  const barOpacity = useTransform(
+    [scrollYProgress, endProgress],
+    ([start, end]: number[]) => Math.min(start / 0.02, 1) * (1 - end)
+  );
+
+  // highlight the section you're currently reading in the side menu.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (lockRef.current) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2 }}
-      viewport={{ once: true, amount: 0.3 }}
-      className="text-zinc-600 font-semibold font-sans mb-10 mt-10 md:mt-24 lg:mt-36 md:mb-0"
+    <div
+      ref={containerRef}
+      id="about"
+      className="relative font-sans mt-10 md:mt-24 lg:mt-36"
     >
-      <div className="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16 ">
-        {/* Image */}
-        <div className="hidden md:flex justify-center items-center bg-zinc-300 w-[300px] h-[300px] relative md:w-[300px] md:h-[300px] lg:w-[500px] lg:h-[500px] overflow-hidden mx-auto mb-36 ">
-          <Image
-            src="/images/1.JPG"
-            alt=""
-            width={600}
-            height={600}
-            className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 sm:opacity-0 md:opacity-100"
-          />
-        </div>
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress, opacity: barOpacity }}
+        className="sticky top-0 z-[60] h-[3px] origin-left bg-orange-600"
+      />
 
-        {/* Header and Bio */}
-        <div className="mt-4 md:mt-0 text-left flex flex-col h-full" id="about">
-          <h1 className="text-3xl md:text-4xl font-bold text-zinc-900 mb-3 md:mb-5">
-            About
-          </h1>
-
-          <div className="z-10 text-neutral-600 text-justify [hyphens:auto] font-normal text-sm lg:text-base xl:text-lg leading-relaxed space-y-6 max-w-4xl mt-2">
-            <p>
-              My work spans backend infrastructure, data pipelines, and
-              full-stack applications, with a focus on production-level demands
-              and live data. I'm drawn to the harder problems: understanding
-              system behavior at scale, diagnosing bottlenecks, and improving
-              observability. I gravitate toward API-driven architectures and
-              efficient data handling, and I care about building things that are
-              resilient and maintainable, not just functional.
-            </p>
-
-            <p>
-              Outside of engineering, I enjoy building and experimenting with
-              new ideas, often turning them into working products. I also stay
-              active through mountain biking, strength training, and competitive
-              gaming, where my interest in multiplayer systems and real-time
-              interactions continues to grow.
-            </p>
-          </div>
-
-          {/* Tab Buttons */}
-          <div className="grid grid-cols-1 mt-10 md:mt-10 md:w-full">
-            <div className="text-center md:text-left ">
-              <TabButton
-                selectTab={() => handleTabChange("skills")}
-                active={tab === "skills"}
-              >
-                Skills
-              </TabButton>
-              <TabButton
-                selectTab={() => handleTabChange("education")}
-                active={tab === "education"}
-              >
-                Education
-              </TabButton>
-              <TabButton
-                selectTab={() => handleTabChange("coursework")}
-                active={tab === "coursework"}
-              >
-                Coursework
-              </TabButton>
+      <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-4 md:px-12 xl:px-28">
+        {/* pinned portrait and section menu */}
+        <motion.aside style={{ opacity: asideOpacity }} className="lg:w-[340px] shrink-0 lg:pt-24">
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            animate={introInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="lg:sticky lg:top-24 flex flex-col gap-4"
+          >
+            <div className="relative h-[420px] w-full overflow-hidden rounded-3xl">
+              <Image
+                src="/images/1.JPG"
+                alt="Portrait of Anh"
+                fill
+                sizes="(min-width: 1024px) 340px, 100vw"
+                className="object-cover object-[center_75%] scale-110 -translate-x-[-5%]"
+              />
             </div>
-            <div className="mt-5 h-[350px] overflow-auto relative">
-              <motion.div
-                key={tab}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="absolute top-0 left-0 w-full "
-              >
-                {TAB_DATA.find((t) => t.id === tab)?.content || null}
-              </motion.div>
+            <div>
+              <p className="text-base font-bold text-stone-900">Anh Huynh</p>
+              <p className="text-sm text-stone-600">Software Engineer</p>
             </div>
-          </div>
+            <nav
+              aria-label="About sections"
+              className="hidden lg:flex flex-col items-start gap-2 mt-2"
+            >
+              {sections.map(({ id, label }) => {
+                const active = current === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => goTo(id)}
+                    aria-current={active ? "true" : undefined}
+                    className={`flex items-center gap-2.5 py-0.5 text-[13px] transition-colors duration-300 ${
+                      active
+                        ? "font-semibold text-stone-900"
+                        : "font-medium text-stone-400 hover:text-stone-600"
+                    }`}
+                  >
+                    <span
+                      className={`h-0.5 transition-all duration-300 ${
+                        active ? "w-7 bg-stone-900" : "w-3 bg-stone-300"
+                      }`}
+                    />
+                    {label}
+                  </button>
+                );
+              })}
+            </nav>
+          </motion.div>
+        </motion.aside>
+
+        {/* story */}
+        <div className="flex-1 min-w-0 flex flex-col gap-24 pb-16 lg:pb-24">
+          <motion.section
+            id="about-intro"
+            ref={introRef}
+            initial={{ opacity: 0, y: 32 }}
+            animate={introInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="scroll-mt-28 flex flex-col gap-5 lg:pt-24"
+          >
+            <Label>About</Label>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-stone-900">
+              I build for the conditions where software is{" "}
+              <span className="text-orange-600">truly tested.</span>
+            </h2>
+            <p className="max-w-3xl text-lg lg:text-xl leading-relaxed text-stone-600">
+              I learn the most from problems that cross several layers, like
+              tracing a failure from the interface down to the database or
+              tracking down why something slows under load. I care about leaving
+              every system more reliable and easier to work on than I found it.
+            </p>
+            <p className="hidden lg:flex items-center gap-2 mt-8 text-[13px] text-stone-400">
+              <IconArrowDown size={16} /> Scroll
+            </p>
+          </motion.section>
+
+          <Reveal id="about-skills">
+            <Label>Skills</Label>
+            <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
+              The tools I reach for
+            </h3>
+            <p className="-mt-2 text-sm text-stone-600">
+              Tap a skill to see where I&apos;ve used it.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-7 items-start">
+              {skills.map(({ group, items }) => (
+                <div key={group} className="flex flex-col gap-1">
+                  <p className="mb-1 border-b border-stone-200 pb-2.5 text-sm font-semibold text-stone-900">
+                    {group}
+                  </p>
+                  {items.map((skill) => {
+                    const matches = matchesFor(skill);
+                    const on = picked === skill;
+                    if (matches.length === 0) {
+                      return (
+                        <p
+                          key={skill}
+                          className="py-1 text-[15px] text-stone-600"
+                        >
+                          {skill}
+                        </p>
+                      );
+                    }
+                    return (
+                      <div key={skill} className="flex flex-col">
+                        <button
+                          type="button"
+                          aria-expanded={on}
+                          onClick={() => setPicked(on ? null : skill)}
+                          className={`-ml-2 flex items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-[15px] transition-colors ${
+                            on
+                              ? "bg-orange-600 font-semibold text-white"
+                              : "text-stone-600 hover:bg-stone-100"
+                          }`}
+                        >
+                          {skill}
+                          <span className="text-xs opacity-70">
+                            {matches.length}
+                          </span>
+                        </button>
+                        {on && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="flex flex-wrap gap-1.5 pt-2 pb-2.5"
+                          >
+                            {matches.map((m) => (
+                              <span
+                                key={m}
+                                className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-semibold text-orange-600"
+                              >
+                                {m}
+                              </span>
+                            ))}
+                          </motion.div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal id="about-education">
+            <Label>Education</Label>
+            <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
+              Where I've studied
+            </h3>
+            <div>
+              {education.map(({ school, degree, detail }, i) => {
+                const last = i === education.length - 1;
+                return (
+                  <div key={school} className="flex gap-4">
+                    <div className="flex w-3.5 flex-col items-center">
+                      <span className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-orange-600 bg-white" />
+                      {!last && (
+                        <span className="mt-1 w-0.5 flex-1 bg-stone-200" />
+                      )}
+                    </div>
+                    <div className={last ? "" : "pb-6"}>
+                      <p className="text-[17px] font-semibold text-stone-900">
+                        {school}
+                      </p>
+                      <p className="mt-0.5 text-[15px] text-stone-600">
+                        {degree}
+                      </p>
+                      {detail && (
+                        <p className="mt-1 text-sm text-stone-500">{detail}</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          <Reveal id="about-coursework">
+            <Label>Coursework</Label>
+            <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
+              The foundations
+            </h3>
+            <div className="flex flex-wrap gap-2.5">
+              {coursework.map((course) => (
+                <span
+                  key={course}
+                  className="rounded-full border border-stone-200 bg-white px-3.5 py-2 text-sm font-medium text-stone-900"
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal id="about-outside">
+            <Label>Outside of code</Label>
+            <h3 className="text-3xl md:text-[34px] font-bold tracking-tight text-stone-900">
+              When I&apos;m not building
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {interests.map(({ label, Icon, note }) => (
+                <div
+                  key={label}
+                  className="flex flex-col gap-3.5 rounded-2xl border border-stone-200 bg-white p-6"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-stone-100 text-stone-900">
+                    <Icon size={22} stroke={1.8} />
+                  </span>
+                  <p className="text-[17px] font-semibold text-stone-900">
+                    {label}
+                  </p>
+                  {note && (
+                    <p className="text-sm leading-relaxed text-stone-600">
+                      {note}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          <div ref={endRef} aria-hidden="true" className="-mt-24" />
         </div>
       </div>
-    </motion.section>
+    </div>
   );
 };
 

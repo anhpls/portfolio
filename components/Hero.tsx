@@ -7,7 +7,7 @@ import { BackgroundBeams } from "./ui/background-beams";
 
 const Hero = ({
   animate = { opacity: 1, y: 0 },
-  transition = { duration: 1, delay: 4.5, ease: "easeInOut" },
+  transition = { duration: 0.8, delay: 1.5, ease: "easeInOut" },
 }) => {
   const [hasAnimated, setHasAnimated] = useState(false);
 
@@ -16,29 +16,30 @@ const Hero = ({
   }, []);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-12 z-20 mt-20 lg:mt-36 md:mb-20">
-      {/* Typing Header */}
+    <div className="grid grid-cols-1 sm:grid-cols-12 content-center z-20 min-h-[100svh] pt-20 pb-10">
+      {/* typing Header */}
       <div className="col-span-7 place-self-center text-center sm:text-left">
         <motion.div
           initial={hasAnimated ? false : { opacity: 0, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 2, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           className="ml-16 md:ml-0"
         >
           <span className="font-sans font-semibold text-stone-900 text-4xl sm:text-5xl lg:text-6xl">
             <TypeAnimation
-              sequence={["", 1000, "hello world", 200, "hi, i'm ", 200]}
+              sequence={["", 200, "hello world", 300, "hi, i'm "]}
               wrapper="span"
-              speed={10}
+              speed={{ type: "keyStrokeDelayInMs", value: 35 }}
+              deletionSpeed={{ type: "keyStrokeDelayInMs", value: 20 }}
               repeat={0}
               cursor={false}
               style={{ display: "inline" }}
             />
           </span>
           <TypeAnimation
-            sequence={["", 4100, "anh"]}
+            sequence={["", 1400, "anh"]}
             wrapper="span"
-            speed={10}
+            speed={{ type: "keyStrokeDelayInMs", value: 35 }}
             repeat={0}
             cursor={false}
             className="font-extrabold text-transparent text-4xl sm:text-5xl lg:text-6xl bg-clip-text bg-gradient-to-bl from-orange-500 to-rose-500 transition-colors duration-100"
@@ -47,7 +48,7 @@ const Hero = ({
           <span className="inline-block animate-blink">|</span>
         </motion.div>
 
-        {/* Bio */}
+        {/* bio */}
         <motion.div
           initial={hasAnimated ? false : { opacity: 0, y: -20 }}
           animate={animate}
@@ -55,21 +56,21 @@ const Hero = ({
         >
           <div className=" z-10 max-w-4xl mt-2 space-y-4 text-sm lg:text-base xl:text-lg leading-relaxed text-neutral-500 font-normal">
             <p>
-              I'm a software developer working across backend APIs, full-stack
-              applications, and dev tooling, with a focus on systems that are
-              reliable and maintainable under real conditions. I care about
-              performance, observability, and building things that don't break
-              when they matter most.
+              I'm a software engineer who builds across the entire stack, from
+              backend systems and data pipelines to shipped products. I've built
+              real-time IoT pipelines, end-to-end test suites, e-commerce
+              platforms and distributed systems, and I care about software that
+              holds up when real people use it.
             </p>
             <br />
-            {/* Group the final paragraph with the button */}
+            {/* group the final paragraph with the button */}
             <div className="space-y-4">
               <p className="pb-6">
                 Open to opportunities, collaborations, and conversations around
                 building scalable systems.
               </p>
 
-              {/* Mail Button */}
+              {/* mail button */}
               <div className="flex justify-center sm:justify-start">
                 <a href="mailto:anh.h.duy@gmail.com">
                   <motion.button
@@ -87,7 +88,7 @@ const Hero = ({
         </motion.div>
       </div>
 
-      {/* Hero Image */}
+      {/* hero Image */}
       <motion.div
         className="z-10 cols-span-5 place-self-center mt-10 lg:mt-20 sm:ml-96"
         initial={hasAnimated ? false : { opacity: 0, y: -50 }}

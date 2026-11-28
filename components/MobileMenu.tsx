@@ -1,5 +1,6 @@
 import React from "react";
 import NavTabs from "./NavTabs";
+import { RESUME_URL } from "@/lib/site";
 
 interface Link {
   title: string;
@@ -18,6 +19,16 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ links }) => {
           <NavTabs href={link.path} title={link.title} />
         </li>
       ))}
+      <li>
+        <a
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block pl-3 pr-4 font-semibold text-zinc-900 hover:text-orange-600"
+        >
+          Resume
+        </a>
+      </li>
     </ul>
   );
 };

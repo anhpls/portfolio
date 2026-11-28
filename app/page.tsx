@@ -1,6 +1,7 @@
 "use client";
 
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import ExperienceSection from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -14,7 +15,6 @@ import {
   IconMail,
   IconBrandLinkedin,
 } from "@tabler/icons-react";
-import { time } from "console";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -40,7 +40,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsDockVisible(true);
-    }, 5000);
+    }, 1800);
 
     return () => clearTimeout(timer);
   }, []);
@@ -69,6 +69,7 @@ export default function Home() {
           <About />
           <ExperienceSection />
           <ProjectSection />
+          <Contact />
           <Footer />
         </main>{" "}
       </TracingBeam>
