@@ -180,8 +180,27 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   </p>
 );
 
-// A section title that fills in with ink, left to right, as it scrolls up to you.
+// a section title that fills in with ink, left to right, as it scrolls
 const TracedTitle = ({ children }: { children: React.ReactNode }) => {
+
+  // gradient moves, so phones and tablets get plain titles that always render.
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+    const update = () => setDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return desktop ? (
+    <InkFillTitle>{children}</InkFillTitle>
+  ) : (
+    <span className="inline-block">{children}</span>
+  );
+};
+
+const InkFillTitle = ({ children }: { children: React.ReactNode }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -190,7 +209,6 @@ const TracedTitle = ({ children }: { children: React.ReactNode }) => {
   });
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
   // the gradient is 2.2x the text width: ink on the left, pale on the right, soft edge between.
-  // at 100% only pale shows, at 0% only ink shows, so the last letter ends fully filled.
   const position = useTransform(fill, (v) => `${(1 - v) * 100}% 0`);
 
   return (
@@ -249,8 +267,6 @@ const About = () => {
   };
   const [picked, setPicked] = useState<string | null>(null);
 
-  // Fade the pinned portrait and menu out as About ends, before Experience comes in.
-  // Fade the pinned portrait and menu out only once the last section (Outside of code)
   // has almost left the top of the screen, so they never leave while it's still readable.
   const endRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: endProgress } = useScroll({
