@@ -40,7 +40,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsDockVisible(true);
-    }, 1800);
+    }, 1100);
 
     return () => clearTimeout(timer);
   }, []);

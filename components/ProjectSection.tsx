@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import ProjectCards, { ProjectCardsProps } from "./ProjectCards";
 import FeaturedProject, { FeaturedProjectProps } from "./FeaturedProject";
+import UnderTheHood from "./UnderTheHood";
 
 // what i'm working on right now
 const featured: FeaturedProjectProps = {
@@ -124,6 +125,16 @@ export const ProjectSection = () => {
         viewport={{ once: true, amount: 0.3 }}
       >
         <FeaturedProject {...featured} />
+      </motion.div>
+
+      {/* Under the hood: how each project is built */}
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.25 }}
+      >
+        <UnderTheHood />
       </motion.div>
 
       {/* Everything else */}

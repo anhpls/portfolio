@@ -1,13 +1,28 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { TypeAnimation } from "react-type-animation";
-import { EnvelopeIcon } from "@heroicons/react/24/solid";
+import { RESUME_URL } from "@/lib/site";
 import { motion } from "framer-motion";
-import { BackgroundBeams } from "./ui/background-beams";
+import DeviceMorph from "./DeviceMorph";
+
+// intro: each word rises out of a soft blur, one after another
+const introWords = [
+  { text: "hi," },
+  { text: "i'm" },
+  { text: "anh", accent: true },
+];
+const wordVariants = {
+  hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
+  },
+};
 
 const Hero = ({
   animate = { opacity: 1, y: 0 },
-  transition = { duration: 0.8, delay: 1.5, ease: "easeInOut" },
+  transition = { duration: 0.7, delay: 0.52, ease: [0.2, 0.8, 0.2, 1] },
 }) => {
   const [hasAnimated, setHasAnimated] = useState(false);
 
@@ -17,94 +32,94 @@ const Hero = ({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-12 content-center z-20 min-h-[100svh] pt-20 pb-10">
-      {/* typing Header */}
+      {/* intro */}
       <div className="col-span-7 place-self-center text-center sm:text-left">
-        <motion.div
-          initial={hasAnimated ? false : { opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="ml-16 md:ml-0"
+        <motion.h1
+          aria-label="hi, i'm anh"
+          initial={hasAnimated ? false : "hidden"}
+          animate="show"
+          variants={{
+            show: {
+              transition: { staggerChildren: 0.14, delayChildren: 0.08 },
+            },
+          }}
+          className="ml-16 md:ml-0 font-semibold text-stone-900 text-5xl sm:text-6xl lg:text-7xl 2xl:text-[88px] leading-[1.02] tracking-[-0.03em]"
         >
-          <span className="font-sans font-semibold text-stone-900 text-4xl sm:text-5xl lg:text-6xl">
-            <TypeAnimation
-              sequence={["", 200, "hello world", 300, "hi, i'm "]}
-              wrapper="span"
-              speed={{ type: "keyStrokeDelayInMs", value: 35 }}
-              deletionSpeed={{ type: "keyStrokeDelayInMs", value: 20 }}
-              repeat={0}
-              cursor={false}
-              style={{ display: "inline" }}
-            />
-          </span>
-          <TypeAnimation
-            sequence={["", 1400, "anh"]}
-            wrapper="span"
-            speed={{ type: "keyStrokeDelayInMs", value: 35 }}
-            repeat={0}
-            cursor={false}
-            className="font-extrabold text-transparent text-4xl sm:text-5xl lg:text-6xl bg-clip-text bg-gradient-to-bl from-orange-500 to-rose-500 transition-colors duration-100"
-            style={{ display: "inline" }}
-          />
-          <span className="inline-block animate-blink">|</span>
-        </motion.div>
+          {introWords.map((word, i) => (
+            <React.Fragment key={word.text}>
+              <motion.span
+                aria-hidden="true"
+                variants={wordVariants}
+                className={
+                  word.accent
+                    ? "inline-block font-extrabold text-transparent bg-clip-text bg-gradient-to-bl from-orange-500 to-rose-500"
+                    : "inline-block"
+                }
+              >
+                {word.text}
+              </motion.span>
+              {i < introWords.length - 1 && " "}
+            </React.Fragment>
+          ))}
+        </motion.h1>
 
         {/* bio */}
         <motion.div
-          initial={hasAnimated ? false : { opacity: 0, y: -20 }}
+          initial={hasAnimated ? false : { opacity: 0, y: 16 }}
           animate={animate}
           transition={transition}
+          className="z-10 mt-8 flex max-w-[720px] flex-col gap-7 text-lg leading-[1.65] text-neutral-500 xl:text-xl"
         >
-          <div className=" z-10 max-w-4xl mt-2 space-y-4 text-sm lg:text-base xl:text-lg leading-relaxed text-neutral-500 font-normal">
-            <p>
-              I'm a software engineer who builds across the entire stack, from
-              backend systems and data pipelines to shipped products. I've built
-              real-time IoT pipelines, end-to-end test suites, e-commerce
-              platforms and distributed systems, and I care about software that
-              holds up when real people use it.
-            </p>
-            <br />
-            {/* group the final paragraph with the button */}
-            <div className="space-y-4">
-              <p className="pb-6">
-                Open to opportunities, collaborations, and conversations around
-                building scalable systems.
-              </p>
+          <p>
+            I'm a software engineer who builds across the entire stack, from
+            backend systems and data pipelines to shipped products. I've built
+            real-time IoT pipelines, end-to-end test suites, e-commerce
+            platforms and distributed systems, and I care about software that
+            holds up when real people use it.
+          </p>
+          <p>
+            Open to opportunities, collaborations, and conversations around
+            building scalable systems.
+          </p>
 
-              {/* mail button */}
-              <div className="flex justify-center sm:justify-start">
-                <a href="mailto:anh.h.duy@gmail.com">
-                  <motion.button
-                    className="group flex items-center justify-center rounded-md px-6 py-2 bg-zinc-300 text-white hover:bg-black border-white border-2 hover:border-gray-700 transition-colors duration-300"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                  >
-                    <EnvelopeIcon className="w-12 h-9 text-white" />
-                  </motion.button>
-                </a>
-              </div>
-            </div>
+          {/* actions */}
+          <div className="mt-2 flex flex-wrap justify-center gap-3 sm:justify-start">
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+              className="flex h-14 items-center gap-2.5 rounded-full bg-stone-900 px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-orange-600"
+            >
+              Get in touch
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 5v14" />
+                <path d="M19 12l-7 7-7-7" />
+              </svg>
+            </button>
           </div>
         </motion.div>
       </div>
 
-      {/* hero Image */}
+      {/* hero visual: one frame that reshapes for each product */}
       <motion.div
-        className="z-10 cols-span-5 place-self-center mt-10 lg:mt-20 sm:ml-96"
-        initial={hasAnimated ? false : { opacity: 0, y: -50 }}
+        className="z-10 w-full max-w-[680px] self-center justify-self-center mt-14 sm:col-span-12 lg:col-span-5 lg:mt-0"
+        initial={hasAnimated ? false : { opacity: 0, y: 24 }}
         animate={animate}
-        transition={transition}
+        transition={{ ...transition, delay: 0.75 }}
       >
-        <div className="rounded-full bg-zinc-900 w-[300px] h-[300px] relative md:w-[300px] md:h-[300px] lg:w-[400px] lg:h-[400px] overflow-hidden lg:ml-72 xl:transform xl:scale-125">
-          {/* <Image
-            src="/images/profpic.jpeg"
-            alt="profilepic"
-            className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
-            width={600}
-            height={600}
-          /> */}
-          <BackgroundBeams className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" />
-        </div>
+        <DeviceMorph />
       </motion.div>
     </div>
   );
