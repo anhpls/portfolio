@@ -6,8 +6,8 @@ import { SECTIONS, scrollToSection, useActiveSection } from "@/hooks/useActiveSe
 
 const TAB_W = 104; // every desktop tab is the same width so the indicator can slide
 
-// Desktop: full-width bar at the top that tucks into a frosted pill once you scroll.
-// Phones: just the logo; the ThumbBar at the bottom handles navigation.
+// desktop: full-width bar at the top that tucks into a frosted pill once you scroll.
+// phones: just the logo; the ThumbBar at the bottom handles navigation.
 const Navbar = () => {
   const { active, scrolled } = useActiveSection();
 

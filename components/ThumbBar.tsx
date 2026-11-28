@@ -9,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 import { SECTIONS, scrollToSection, useActiveSection } from "@/hooks/useActiveSection";
 
-// Phone-only navigation: a frosted bar at the bottom, in thumb reach, like an iOS tab bar.
+// phone-only navigation: a frosted bar at the bottom, in thumb reach, like an iOS tab bar.
 const icons = [IconHome, IconUser, IconBriefcase, IconLayoutGrid, IconMail];
 
 export default function ThumbBar() {

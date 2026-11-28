@@ -19,6 +19,7 @@ const featured: FeaturedProjectProps = {
   ],
   imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
   gitUrl: "https://github.com/anhpls/tapstack",
+  pageUrl: "https://jointapstack.vercel.app/"
 };
 
 const projects: (ProjectCardsProps & { id: number })[] = [
