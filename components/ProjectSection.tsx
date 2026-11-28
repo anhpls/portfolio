@@ -108,10 +108,10 @@ export const ProjectSection = () => {
       id="projects"
     >
       <motion.h2
-        initial={{ opacity: 0, y: 70 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.8 }}
         className="text-3xl font-bold text-center mb-10"
       >
         See What I&apos;m Building
