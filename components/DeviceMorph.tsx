@@ -24,7 +24,7 @@ type Product = {
 const products: Product[] = [
   {
     name: "Tapstack",
-    kind: "iOS app + Analytics Dashboard",
+    kind: "iOS app + Growth Dashboard",
     line: "Every stamp card and reward in one place, with balances derived from a ledger.",
     shape: {
       w: 226,
@@ -202,7 +202,11 @@ export default function DeviceMorph() {
 
   return (
     // the height comes from CSS (aspect ratio), so the hero never jumps while this measures itself
-    <div ref={wrapRef} className="w-full" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
+    <div
+      ref={wrapRef}
+      className="w-full"
+      style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
+    >
       <div
         className="flex flex-col items-center gap-[22px]"
         style={{
