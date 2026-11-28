@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { RESUME_URL } from "@/lib/site";
-import { scroller } from "react-scroll";
+import { scrollToSection } from "@/hooks/useActiveSection";
 
 const sections = [
   { label: "About", id: "about" },
@@ -13,10 +13,10 @@ const sections = [
 
 const Footer: FC = () => {
   const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  // same smooth scroll and navbar offset as the top nav tabs
+  // same smooth scroll and landing spot as the navbar tabs
   const goTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    scroller.scrollTo(id, { smooth: "easeInOutQuart", duration: 800, offset: -70 });
+    scrollToSection(id);
   };
 
   return (

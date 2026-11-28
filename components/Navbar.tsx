@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { RESUME_URL } from "@/lib/site";
 import { SECTIONS, scrollToSection, useActiveSection } from "@/hooks/useActiveSection";
 
@@ -9,20 +8,12 @@ const TAB_W = 104; // every desktop tab is the same width so the indicator can s
 
 // Desktop: full-width bar at the top that tucks into a frosted pill once you scroll.
 // Phones: just the logo; the ThumbBar at the bottom handles navigation.
-const Navbar = ({
-  initial = { opacity: 0, y: -50 },
-  animate = { opacity: 1, y: 0 },
-  transition = { duration: 0.8, delay: 0.9, ease: "easeInOut" },
-}) => {
+const Navbar = () => {
   const { active, scrolled } = useActiveSection();
 
   return (
-    <motion.div
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center"
-      initial={initial}
-      animate={animate}
-      transition={transition}
-    >
+    // drops in at the same moment as the hero's device morph (.nav-drop in globals.css)
+    <div className="nav-drop pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center">
       <nav
         aria-label="Main"
         className={`pointer-events-auto relative flex items-center justify-center border backdrop-blur-md backdrop-saturate-150 transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)] md:justify-between ${
@@ -86,7 +77,7 @@ const Navbar = ({
           </a>
         </div>
       </nav>
-    </motion.div>
+    </div>
   );
 };
 

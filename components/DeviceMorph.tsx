@@ -201,7 +201,8 @@ export default function DeviceMorph() {
   const fade = reduceMotion ? "none" : "opacity .5s ease";
 
   return (
-    <div ref={wrapRef} className="w-full" style={{ height: STAGE_H * scale }}>
+    // the height comes from CSS (aspect ratio), so the hero never jumps while this measures itself
+    <div ref={wrapRef} className="w-full" style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
       <div
         className="flex flex-col items-center gap-[22px]"
         style={{

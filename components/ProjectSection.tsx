@@ -127,18 +127,8 @@ export const ProjectSection = () => {
         <FeaturedProject {...featured} />
       </motion.div>
 
-      {/* under the hood: how each project is built */}
-      <motion.div
-        variants={cardVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-      >
-        <UnderTheHood />
-      </motion.div>
-
       {/* everything else */}
-      <h3 className="mt-16 md:mt-20 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
+      <h3 className="mt-5 md:mt-10 mb-5 text-sm font-semibold uppercase tracking-wide text-stone-500">
         More projects
       </h3>
       <motion.div
@@ -153,6 +143,16 @@ export const ProjectSection = () => {
             <ProjectCards {...project} />
           </motion.div>
         ))}
+      </motion.div>
+
+      {/* under the hood: how each project is built */}
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.25 }}
+      >
+        <UnderTheHood />
       </motion.div>
     </div>
   );

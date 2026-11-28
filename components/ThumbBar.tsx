@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   IconBriefcase,
   IconHome,
@@ -18,12 +17,9 @@ export default function ThumbBar() {
   const width = 100 / SECTIONS.length;
 
   return (
-    <motion.nav
+    <nav
       aria-label="Sections"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.9, ease: "easeOut" }}
-      className="fixed inset-x-3.5 z-50 flex h-[66px] items-center rounded-[33px] border border-stone-300/80 bg-white/80 px-1.5 shadow-[0_14px_36px_rgba(28,25,23,0.16)] backdrop-blur-lg backdrop-saturate-150 md:hidden"
+      className="thumb-rise fixed inset-x-3.5 z-50 flex h-[66px] items-center rounded-[33px] border border-stone-300/80 bg-white/80 px-1.5 shadow-[0_14px_36px_rgba(28,25,23,0.16)] backdrop-blur-lg backdrop-saturate-150 md:hidden"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 18px)" }}
     >
       <div className="relative flex h-[54px] flex-1">
@@ -52,6 +48,6 @@ export default function ThumbBar() {
           );
         })}
       </div>
-    </motion.nav>
+    </nav>
   );
 }

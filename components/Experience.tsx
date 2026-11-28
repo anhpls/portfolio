@@ -146,7 +146,7 @@ const ExperienceSection: FC = () => {
   return (
     <section
       id="experience"
-      className="mx-auto w-full max-w-6xl px-4 md:px-8 py-32"
+      className="mx-auto w-full max-w-6xl px-4 md:px-8 py-44"
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}

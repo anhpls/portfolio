@@ -306,7 +306,7 @@ const About = () => {
             </div>
             <div>
               <p className="text-base font-bold text-stone-900">Anh Huynh</p>
-              <p className="text-sm text-stone-600">Software Engineer</p>
+              <p className="text-sm text-stone-600">SWE</p>
             </div>
             <nav
               aria-label="About sections"

@@ -27,3 +27,90 @@
 body {
   @apply bg-zinc-50;
 }
+
+/* hero entrance: opacity, transform and blur only. It waits for .hero-ready (added once
+   the Inter font has loaded) so the words never shift mid-animation from a font swap. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--rise, 14px), 0);
+    filter: blur(var(--blur, 8px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.hero-ready .hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-rise-lg {
+  --rise: 24px;
+  --blur: 0px;
+}
+
+/* bio and buttons: a soft rise, no blur */
+.hero-rise-soft {
+  --rise: 16px;
+  --blur: 0px;
+}
+
+/* navbar and thumb bar enter together with the device morph */
+:root {
+  --enter-late: 0.85s;
+}
+
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes thumb-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nav-drop,
+.thumb-rise {
+  opacity: 0;
+}
+
+.hero-ready .nav-drop {
+  animation: nav-drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-late) both;
+}
+
+.hero-ready .thumb-rise {
+  animation: thumb-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-late) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-ready .hero-rise,
+  .nav-drop,
+  .hero-ready .nav-drop,
+  .thumb-rise,
+  .hero-ready .thumb-rise {
+    opacity: 1;
+    animation: none;
+  }
+}

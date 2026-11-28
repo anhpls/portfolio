@@ -4,9 +4,10 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 
 const inter = Inter({
-  subsets: ["latin"], // Specify subsets (optional)
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"], // Specify font weights you need
-  variable: "--font-inter", // Optional: Define a CSS variable
+  subsets: ["latin"],
+  // no weight list: Inter is a variable font, so one file covers every weight and loads faster
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const geistSans = localFont({

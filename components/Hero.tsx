@@ -1,74 +1,68 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { RESUME_URL } from "@/lib/site";
-import { motion } from "framer-motion";
 import DeviceMorph from "./DeviceMorph";
 
-// intro: each word rises out of a soft blur, one after another
+// intro: each word fades and rises into place, one after another.
+// These are CSS animations (see .hero-rise in globals.css). They start once the Inter font
+// is ready, so the text never jumps when the font swaps in.
 const introWords = [
   { text: "hi," },
   { text: "i'm" },
   { text: "anh", accent: true },
 ];
-const wordVariants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] },
-  },
-};
+const WORD_START = 0.18; // seconds; gives the page a beat to settle before "hi," moves
+const WORD_STAGGER = 0.14;
+const BIO_DELAY = 0.62;
+const DEVICE_DELAY = 0.85; // keep in sync with --enter-late in globals.css (navbar, thumb bar)
 
-const Hero = ({
-  animate = { opacity: 1, y: 0 },
-  transition = { duration: 0.7, delay: 0.52, ease: [0.2, 0.8, 0.2, 1] },
-}) => {
-  const [hasAnimated, setHasAnimated] = useState(false);
-
+const Hero = () => {
   useEffect(() => {
-    setHasAnimated(true);
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      // page-wide flag: the hero, navbar and thumb bar all start their entrance from it
+      document.documentElement.classList.add("hero-ready");
+    };
+    // wait for the font, then two frames so layout and hydration work is done before anything moves
+    const afterLayout = () => requestAnimationFrame(() => requestAnimationFrame(start));
+    if (document.fonts) document.fonts.ready.then(afterLayout);
+    else afterLayout();
+    const fallback = setTimeout(start, 900); // never keep the hero hidden for long
+    return () => clearTimeout(fallback);
   }, []);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-12 content-center z-20 min-h-[100svh] pt-20 pb-24 lg:pb-32">
       {/* intro */}
       <div className="col-span-7 place-self-center text-center sm:text-left">
-        <motion.h1
+        <h1
           aria-label="hi, i'm anh"
-          initial={hasAnimated ? false : "hidden"}
-          animate="show"
-          variants={{
-            show: {
-              transition: { staggerChildren: 0.14, delayChildren: 0.08 },
-            },
-          }}
           className="font-semibold text-stone-900 text-5xl sm:text-6xl lg:text-7xl 2xl:text-[88px] leading-[1.02] tracking-[-0.03em]"
         >
           {introWords.map((word, i) => (
             <React.Fragment key={word.text}>
-              <motion.span
+              <span
                 aria-hidden="true"
-                variants={wordVariants}
+                style={{ animationDelay: `${WORD_START + i * WORD_STAGGER}s` }}
                 className={
                   word.accent
-                    ? "inline-block font-extrabold text-transparent bg-clip-text bg-gradient-to-bl from-orange-500 to-rose-500"
-                    : "inline-block"
+                    ? "hero-rise inline-block font-extrabold text-transparent bg-clip-text bg-gradient-to-bl from-orange-500 to-rose-500"
+                    : "hero-rise inline-block"
                 }
               >
                 {word.text}
-              </motion.span>
+              </span>
               {i < introWords.length - 1 && " "}
             </React.Fragment>
           ))}
-        </motion.h1>
+        </h1>
 
         {/* bio */}
-        <motion.div
-          initial={hasAnimated ? false : { opacity: 0, y: 16 }}
-          animate={animate}
-          transition={transition}
-          className="z-10 mt-8 flex max-w-[720px] flex-col gap-7 text-base leading-[1.65] text-neutral-500 xl:text-lg"
+        <div
+          style={{ animationDelay: `${BIO_DELAY}s` }}
+          className="hero-rise hero-rise-soft z-10 mt-8 flex max-w-[720px] flex-col gap-7 text-base leading-[1.65] text-neutral-500 xl:text-lg"
         >
           <p>
             I'm a software engineer who builds across the entire stack, from
@@ -109,18 +103,16 @@ const Hero = ({
               </svg>
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* hero visual: one frame that reshapes for each product */}
-      <motion.div
-        className="z-10 w-full max-w-[680px] self-center justify-self-center mt-14 sm:col-span-12 lg:col-span-5 lg:mt-0"
-        initial={hasAnimated ? false : { opacity: 0, y: 24 }}
-        animate={animate}
-        transition={{ ...transition, delay: 0.75 }}
+      <div
+        className="hero-rise hero-rise-lg z-10 w-full max-w-[560px] self-center justify-self-center mt-14 sm:col-span-12 lg:col-span-5 lg:mt-0"
+        style={{ animationDelay: `${DEVICE_DELAY}s` }}
       >
         <DeviceMorph />
-      </motion.div>
+      </div>
     </div>
   );
 };

@@ -12,13 +12,27 @@ export const SECTIONS = [
   { title: "Contact", id: "contact" },
 ] as const;
 
-// Smooth scroll to a section, stopping just below the navbar.
-export const scrollToSection = (id: string) => {
-  if (id === "top") animateScroll.scrollToTop({ smooth: "easeInOutQuart", duration: 700 });
-  else scroller.scrollTo(id, { smooth: "easeInOutQuart", duration: 800, offset: -70 });
+// Where each section lands when you jump to it, in px from the section's top edge.
+// -70 clears the navbar. Experience has tall top padding, so it scrolls a little further
+// in to put its heading at the same height as the others; the padding itself is unchanged.
+const LANDING_OFFSET: Record<string, number> = {
+  experience: 20,
+  contact: 20,
 };
 
-// Which section is on screen, and whether the page has scrolled past `scrolledAt`.
+// Smooth scroll to a section, stopping just below the navbar.
+export const scrollToSection = (id: string) => {
+  if (id === "top")
+    animateScroll.scrollToTop({ smooth: "easeInOutQuart", duration: 700 });
+  else
+    scroller.scrollTo(id, {
+      smooth: "easeInOutQuart",
+      duration: 800,
+      offset: LANDING_OFFSET[id] ?? -70,
+    });
+};
+
+// which section is on screen, and whether the page has scrolled past `scrolledAt`.
 export function useActiveSection(scrolledAt = 40) {
   const [active, setActive] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +47,10 @@ export function useActiveSection(scrolledAt = 40) {
         if (el && el.getBoundingClientRect().top <= 140) current = i;
       });
       // the last section can be too short to reach the top, so the page bottom counts as Contact
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.body.scrollHeight - 4
+      ) {
         current = SECTIONS.length - 1;
       }
       setActive(current);
