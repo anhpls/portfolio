@@ -200,7 +200,7 @@ const ExperienceSection: FC = () => {
               style={{
                 top: backOffset - depth * BAR,
                 zIndex: 10 - depth,
-                opacity: front ? 1 : 1 - depth * 0.1,
+                opacity: front ? 1 : 1 - depth * 0.15,
                 transform: `scale(${1 - depth * 0.05})`,
                 transformOrigin: "top center",
                 height: cardHeight,
