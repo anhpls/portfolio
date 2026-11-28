@@ -138,7 +138,7 @@ const ExperienceSection: FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Behind the front card, the rest always stay in timeline order:
+  // behind the front card, the rest always stay in timeline order:
   // the newest sits right behind the front, the oldest at the very back.
   const behind = experiences.map((_, i) => i).filter((i) => i !== selected);
   const backOffset = (experiences.length - 1) * BAR;
@@ -160,7 +160,7 @@ const ExperienceSection: FC = () => {
             Experience
           </p>
           <h2 className="text-4xl font-extrabold tracking-tight text-stone-900">
-            Where I&apos;ve built things
+            Where I&apos;ve shipped code
           </h2>
         </div>
         <p className="hidden text-sm text-stone-600 md:block">
@@ -168,12 +168,12 @@ const ExperienceSection: FC = () => {
         </p>
       </motion.div>
 
-      {/* Desktop: depth stack */}
+      {/* desktop: depth stack */}
       <div
         className="relative hidden md:block"
         style={{ height: backOffset + cardHeight }}
       >
-        {/* Invisible copies used only to measure the tallest card */}
+        {/* invisible copies used only to measure the tallest card */}
         <div
           ref={measureRef}
           aria-hidden="true"
@@ -226,7 +226,7 @@ const ExperienceSection: FC = () => {
         })}
       </div>
 
-      {/* Phones: a simple list, newest first */}
+      {/* phones: a simple list, newest first */}
       <div className="flex flex-col gap-4 md:hidden">
         {experiences.map((exp, i) => (
           <div

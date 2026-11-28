@@ -71,7 +71,7 @@ export default function Contact() {
           <h2 className="max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-tight text-stone-900 md:text-7xl">
             Let&apos;s build something that{" "}
             <span className="bg-gradient-to-bl from-orange-500 to-rose-500 bg-clip-text text-transparent">
-              holds up.
+              creates impact.
             </span>
           </h2>
         </motion.div>
