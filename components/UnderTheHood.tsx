@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-// "Under the hood": each project's stack as exploded 3D layers, top layer first.
+// "under the hood"; each project's stack as exploded 3D layers, top layer first.
 const projects = [
   {
     name: "Tapstack",
