@@ -1,7 +1,13 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   IconArrowDown,
   IconBike,
@@ -233,7 +239,7 @@ const About = () => {
   // and menu, so it stays visible through Outside of code.
   const barOpacity = useTransform(
     [scrollYProgress, endProgress],
-    ([start, end]: number[]) => Math.min(start / 0.02, 1) * (1 - end)
+    ([start, end]: number[]) => Math.min(start / 0.02, 1) * (1 - end),
   );
 
   // highlight the section you're currently reading in the side menu.
@@ -268,7 +274,10 @@ const About = () => {
 
       <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 px-4 md:px-12 xl:px-28">
         {/* pinned portrait and section menu */}
-        <motion.aside style={{ opacity: asideOpacity }} className="lg:w-[340px] shrink-0 lg:pt-24">
+        <motion.aside
+          style={{ opacity: asideOpacity }}
+          className="lg:w-[340px] shrink-0 lg:pt-24"
+        >
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={introInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
@@ -277,7 +286,7 @@ const About = () => {
           >
             <div className="relative h-[420px] w-full overflow-hidden rounded-3xl">
               <Image
-                src="/images/1.JPG"
+                src="/images/og-portrait.png"
                 alt="Portrait of Anh"
                 fill
                 sizes="(min-width: 1024px) 340px, 100vw"

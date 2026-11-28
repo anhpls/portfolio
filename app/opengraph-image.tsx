@@ -21,7 +21,7 @@ export default async function Image() {
     readFile(join(root, "app/fonts/Inter-Medium.woff")),
     readFile(join(root, "app/fonts/Inter-Bold.woff")),
     readFile(join(root, "app/fonts/Inter-ExtraBold.woff")),
-    readFile(join(root, "public/images/og-portrait.jpg")),
+    readFile(join(root, "public/images/og-portrait.png")),
   ]);
   const portraitSrc = `data:image/jpeg;base64,${portrait.toString("base64")}`;
 
@@ -73,7 +73,7 @@ export default async function Image() {
               fontSize: 104,
               fontWeight: 800,
               letterSpacing: -4,
-              lineHeight: 1,
+              lineHeight: 1.15,
               color: "#1C1917",
             }}
           >
@@ -83,6 +83,8 @@ export default async function Image() {
                 backgroundImage:
                   "linear-gradient(to bottom left, #F97316, #F43F5E)",
                 backgroundClip: "text",
+                // room for the tail of the "y" so the gradient isn't clipped
+                paddingBottom: 16,
                 color: "transparent",
               }}
             >
