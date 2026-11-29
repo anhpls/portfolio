@@ -24,7 +24,7 @@ type Product = {
 const products: Product[] = [
   {
     name: "Tapstack",
-    kind: "iOS app + Growth Dashboard",
+    kind: "iOS app + Live Growth Dashboard",
     line: "Every stamp card and reward in one place, with balances derived from a ledger.",
     shape: {
       w: 226,

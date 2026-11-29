@@ -8,7 +8,7 @@ import UnderTheHood from "./UnderTheHood";
 // what i'm working on right now
 const featured: FeaturedProjectProps = {
   title: "Tapstack",
-  category: "iOS app & Growth Dashboard",
+  category: "iOS app & Live Growth Dashboard",
   tagline:
     "Every membership, stamp card and reward in one stack, plus a complete loyalty program for small shops with no app to build.",
   tech: ["SwiftUI", "Supabase", "PostgreSQL", "VisionKit"],
