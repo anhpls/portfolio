@@ -16,11 +16,11 @@ const featured: FeaturedProjectProps = {
   highlights: [
     "An overnight planner that schedules each shop's promos, then proves what worked with a random holdout group",
     "A live dashboard where every stamp, reward and offer used at the counter appears the moment it happens",
-    "On-device receipt OCR feeding an append-only ledger, with a database-enforced key so one receipt can never earn twice",
+    "Scan a paper punch card with the iPhone camera and its stamps move into the app, checked by the shop before they count.",
   ],
   imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
   gitUrl: "https://github.com/anhpls/tapstack",
-  pageUrl: "https://jointapstack.vercel.app/",
+  pageUrl: "https://jointapstack.vercel.app/login",
   demoUrl: "https://jointapstack.vercel.app/demo",
 };
 
