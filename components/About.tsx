@@ -182,11 +182,12 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 
 // a section title that fills in with ink, left to right, as it scrolls
 const TracedTitle = ({ children }: { children: React.ReactNode }) => {
-
   // gradient moves, so phones and tablets get plain titles that always render.
   const [desktop, setDesktop] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+    const mq = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+    );
     const update = () => setDesktop(mq.matches);
     update();
     mq.addEventListener("change", update);
@@ -322,7 +323,9 @@ const About = () => {
             </div>
             <div>
               <p className="text-base font-bold text-stone-900">Anh Huynh</p>
-              <p className="text-sm text-stone-600">SWE</p>
+              <p className="text-sm text-stone-600">
+                Prev | Tag-N-Trac SWE Intern
+              </p>
             </div>
             <nav
               aria-label="About sections"
