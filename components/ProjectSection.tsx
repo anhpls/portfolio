@@ -8,18 +8,20 @@ import UnderTheHood from "./UnderTheHood";
 // what i'm working on right now
 const featured: FeaturedProjectProps = {
   title: "Tapstack",
-  category: "iOS app & Live Growth Dashboard",
+  logoUrl: "/images/tapstack/tapstack-tap-peach-day-wordmark.svg",
+  category: "iOS App & Live Growth Dashboard",
   tagline:
-    "Every membership, stamp card and reward in one stack, plus a complete loyalty program for small shops with no app to build.",
-  tech: ["SwiftUI", "Supabase", "PostgreSQL", "VisionKit"],
+    "One stack for every loyalty card you carry, from every shop, even the paper punch cards. Shops join with no app of their own to build and get a live dashboard that runs their promos and plans tomorrow overnight.",
+  tech: ["SwiftUI", "Next.js", "PostgreSQL", "Supabase"],
   highlights: [
-    "Balances derived from a ledger of stamp records",
-    "Business rules enforced inside the database",
-    "Redemption codes that screenshots can't replay",
+    "An overnight planner that schedules each shop's promos, then proves what worked with a random holdout group",
+    "A live dashboard where every stamp, reward and offer used at the counter appears the moment it happens",
+    "On-device receipt OCR feeding an append-only ledger, with a database-enforced key so one receipt can never earn twice",
   ],
   imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
   gitUrl: "https://github.com/anhpls/tapstack",
-  pageUrl: "https://jointapstack.vercel.app/"
+  pageUrl: "https://jointapstack.vercel.app/",
+  demoUrl: "https://jointapstack.vercel.app/demo",
 };
 
 const projects: (ProjectCardsProps & { id: number })[] = [

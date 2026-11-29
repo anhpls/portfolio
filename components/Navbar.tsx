@@ -1,15 +1,28 @@
 "use client";
-import React from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { RESUME_URL } from "@/lib/site";
 import { SECTIONS, scrollToSection, useActiveSection } from "@/hooks/useActiveSection";
 
-const TAB_W = 104; // every desktop tab is the same width so the indicator can slide
 
 // desktop: full-width bar at the top that tucks into a frosted pill once you scroll.
 // phones: just the logo; the ThumbBar at the bottom handles navigation.
 const Navbar = () => {
   const { active, scrolled } = useActiveSection();
+
+  // tabs are as wide as their word (even gaps), so the pill measures the active one
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState({ left: 0, width: 0 });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = tabs.current[active];
+      if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    tabs.current.forEach((t) => t && ro.observe(t));
+    return () => ro.disconnect();
+  }, [active]);
 
   return (
     // drops in at the same moment as the hero's device morph (.nav-drop in globals.css)
@@ -43,24 +56,26 @@ const Navbar = () => {
             <span
               aria-hidden="true"
               className="absolute top-1/2 h-9 -translate-y-1/2 rounded-full bg-stone-900 transition-all duration-[400ms] ease-[cubic-bezier(.2,.8,.2,1)]"
-              style={{ width: TAB_W, left: active * TAB_W, opacity: scrolled ? 1 : 0 }}
+              style={{ width: pill.width, left: pill.left, opacity: scrolled && pill.width ? 1 : 0 }}
             />
             {SECTIONS.map((s, i) => {
               const on = i === active;
               return (
                 <button
                   key={s.id}
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
                   type="button"
                   onClick={() => scrollToSection(s.id)}
                   aria-current={on ? "true" : undefined}
-                  className={`relative z-10 h-9 text-sm font-semibold transition-colors duration-200 ${
+                  className={`relative z-10 h-9 px-[18px] text-sm font-semibold transition-colors duration-200 ${
                     scrolled && on
                       ? "text-white"
                       : on
                         ? "text-stone-900"
                         : "text-stone-500 hover:text-stone-900"
                   }`}
-                  style={{ width: TAB_W }}
                 >
                   {s.title}
                 </button>

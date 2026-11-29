@@ -11,6 +11,8 @@ export interface FeaturedProjectProps {
   imgUrl: string;
   gitUrl: string;
   pageUrl?: string;
+  logoUrl?: string; // shown instead of the title text
+  demoUrl?: string; // one click sandbox
 }
 
 // "currently building" card at the top of the projects section.
@@ -23,6 +25,8 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({
   imgUrl,
   gitUrl,
   pageUrl,
+  logoUrl,
+  demoUrl,
 }) => {
   return (
     <div className="flex flex-col md:flex-row rounded-3xl border border-stone-200 bg-white overflow-hidden">
@@ -37,7 +41,11 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({
         </div>
 
         <h3 className="text-4xl font-extrabold tracking-tight text-stone-900">
-          {title}
+          {logoUrl ? (
+            <img src={logoUrl} alt={title} className="h-12 w-auto md:h-14" />
+          ) : (
+            title
+          )}
         </h3>
         <p className="max-w-xl text-base md:text-lg leading-relaxed text-stone-600">
           {tagline}
@@ -65,7 +73,17 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({
               </span>
             ))}
           </div>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-5">
+            {demoUrl && (
+              <Link
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+              >
+                Try the live demo
+              </Link>
+            )}
             <Link
               href={gitUrl}
               target="_blank"

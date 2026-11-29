@@ -8,10 +8,10 @@ const projects = [
   {
     name: "Tapstack",
     layers: [
-      ["SwiftUI app", "VisionKit card scanning, observable state store"],
-      ["Edge functions", "code verification, expiry, rate limits"],
-      ["Postgres", "append-only ledger, security definer functions, RLS"],
-      ["Supabase", "auth, storage, realtime"],
+      ["SwiftUI app", "wallet, offers, VisionKit paper card scanning"],
+      ["Next.js dashboard", "realtime counter, receipt OCR, AI agent with tool calls"],
+      ["Postgres", "append-only ledger, 56 functions, RLS on 25 tables"],
+      ["Supabase + pg_cron", "auth, storage, realtime, Night Shift every night"],
     ],
   },
   {

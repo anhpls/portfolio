@@ -81,6 +81,7 @@ const products: Product[] = [
 const STAGE_W = 560; // widest frame plus breathing room
 const STAGE_H = 600; // frame area plus caption and dots
 const CYCLE_MS = 2600;
+const RESUME_MS = 700; // after hover ends, move on quickly instead of waiting a full cycle
 const EASE = "cubic-bezier(.65,0,.25,1)";
 
 const ROUTE = "M70 330 C120 250 150 160 230 140 S350 90 390 70";
@@ -156,6 +157,7 @@ function TrackerMap() {
 export default function DeviceMorph() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const resumed = useRef(false); // true right after the hover ends
   const [scale, setScale] = useState(1);
   const [reduceMotion, setReduceMotion] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -182,9 +184,11 @@ export default function DeviceMorph() {
   // advance on its own unless the visitor is hovering, picked one, or prefers less motion
   useEffect(() => {
     if (paused || reduceMotion) return;
+    const wait = resumed.current ? RESUME_MS : CYCLE_MS;
+    resumed.current = false;
     const t = setTimeout(
       () => setActive((a) => (a + 1) % products.length),
-      CYCLE_MS,
+      wait,
     );
     return () => clearTimeout(t);
   }, [active, paused, reduceMotion]);
@@ -192,7 +196,7 @@ export default function DeviceMorph() {
   const pick = (i: number) => {
     setActive(i);
     setPaused(true);
-    setTimeout(() => setPaused(false), 6000);
+    setTimeout(() => setPaused(false), 4000);
   };
 
   const p = products[active];
@@ -216,7 +220,10 @@ export default function DeviceMorph() {
           transformOrigin: "top left",
         }}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onMouseLeave={() => {
+          resumed.current = true;
+          setPaused(false);
+        }}
       >
         <div className="flex h-[490px] w-full items-center justify-center">
           <div
