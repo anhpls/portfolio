@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
 
@@ -13,6 +14,8 @@ export interface FeaturedProjectProps {
   pageUrl?: string;
   logoUrl?: string; // shown instead of the title text
   demoUrl?: string; // one click sandbox
+  dashUrl?: string; // web dashboard screenshot, tilted behind the phone
+  moreShots?: string[]; // later screenshots, stacked behind the dashboard
 }
 
 // "currently building" card at the top of the projects section.
@@ -27,7 +30,20 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({
   pageUrl,
   logoUrl,
   demoUrl,
+  dashUrl,
+  moreShots = [],
 }) => {
+  // the dashboard deck: every few seconds the front screenshot goes to the back
+  const shots = dashUrl ? [dashUrl, ...moreShots] : [];
+  const [front, setFront] = useState(0);
+  const [hover, setHover] = useState(false);
+  useEffect(() => {
+    if (shots.length < 2 || hover) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setFront((f) => (f + 1) % shots.length), 3200);
+    return () => clearTimeout(t);
+  }, [front, hover, shots.length]);
+
   return (
     <div className="flex flex-col md:flex-row rounded-3xl border border-stone-200 bg-white overflow-hidden">
       {/* Text */}
@@ -108,15 +124,77 @@ const FeaturedProject: React.FC<FeaturedProjectProps> = ({
         </div>
       </div>
 
-      {/* iphone ss display */}
-      <div className="flex justify-center items-end bg-stone-100 pt-10 md:w-[360px] overflow-hidden">
-        <div className="relative w-[262px] h-[440px] rounded-t-[48px] bg-stone-900 p-[9px] pb-0 shadow-2xl">
+      {/* phone in front, dashboard leaning back behind it. hover swaps which one leads */}
+      <div
+        className="group relative h-[420px] overflow-hidden bg-stone-100 md:h-auto md:min-h-[480px] md:w-[520px] md:shrink-0"
+        style={{
+          perspective: 1600,
+          backgroundImage: "radial-gradient(#E7E5E4 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      >
+        {shots.length > 0 && (
+          <div
+            className="absolute left-[130px] top-14 w-[680px] transition-transform duration-[800ms] ease-[cubic-bezier(.2,.8,.2,1)] [transform:rotateY(-24deg)_rotateX(8deg)_rotateZ(1deg)] group-hover:[transform:rotateY(-4deg)_rotateX(2deg)_translateX(-100px)] motion-reduce:transition-none"
+            style={{ transformStyle: "preserve-3d" }}
+            onMouseEnter={() => setHover(true)}
+            onMouseLeave={() => setHover(false)}
+          >
+            {/* every shot is a card. depth 0 is in front, the rest step back and up */}
+            {shots.map((src, i) => {
+              const depth = (i - front + shots.length) % shots.length;
+              return (
+                <div
+                  key={src}
+                  className={`${depth === 0 ? "relative" : "absolute inset-x-0 top-0"} overflow-hidden rounded-xl border border-stone-300 bg-white transition-all duration-700 ease-[cubic-bezier(.65,0,.25,1)]`}
+                  style={{
+                    transform: `translateZ(${-70 * depth}px) translateY(${-34 * depth}px)`,
+                    opacity: depth > 2 ? 0 : 1 - depth * 0.15,
+                    zIndex: shots.length - depth,
+                    boxShadow: depth === 0 ? "-30px 40px 80px rgba(28,25,23,0.22)" : "0 20px 40px rgba(28,25,23,0.08)",
+                  }}
+                >
+                  <div className="flex h-6 items-center gap-1.5 border-b border-stone-200 bg-stone-100 px-2.5" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-red-400" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400" />
+                    <span className="h-2 w-2 rounded-full bg-green-400" />
+                    <span className="ml-1.5 font-mono text-[9px] text-stone-500">jointapstack.vercel.app</span>
+                  </div>
+                  <img
+                    src={src}
+                    alt={depth === 0 ? `${title} owner dashboard` : ""}
+                    className="block aspect-[3330/1982] w-full object-cover object-left-top"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* dots to jump between dashboard shots */}
+        {shots.length > 1 && (
+          <div className="absolute bottom-4 right-5 z-20 flex gap-1.5">
+            {shots.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                aria-label={`Show screenshot ${i + 1}`}
+                aria-pressed={i === front}
+                onClick={() => setFront(i)}
+                className="h-2 rounded-full transition-all duration-300"
+                style={{ width: i === front ? 22 : 8, background: i === front ? "#1C1917" : "#D6D3D1" }}
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="absolute bottom-[-40px] left-8 z-10 h-[470px] w-[230px] rounded-[40px] bg-stone-900 p-2 shadow-[0_30px_60px_rgba(28,25,23,0.3)] transition-transform duration-[800ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-x-[150px] group-hover:-rotate-[4deg] motion-reduce:transition-none">
           <img
             src={imgUrl}
             alt={`${title} app screenshot`}
-            className="block h-full w-full object-cover object-top rounded-t-[39px]"
+            className="block h-full w-full rounded-[32px] object-cover object-top"
           />
-          <span className="absolute left-1/2 top-[19px] h-[22px] w-[74px] -translate-x-1/2 rounded-full bg-black" />
+          <span className="absolute left-1/2 top-[18px] h-5 w-[66px] -translate-x-1/2 rounded-full bg-black" />
         </div>
       </div>
     </div>

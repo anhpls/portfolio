@@ -19,9 +19,14 @@ const featured: FeaturedProjectProps = {
     "Scan a paper punch card with the iPhone camera and its stamps move into the app, checked by the shop before they count.",
   ],
   imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
+  dashUrl: "/images/tapstack/dash-overview.png",
+  moreShots: [
+    "/images/tapstack/poster-studio.png",
+    "/images/tapstack/counter.png",
+  ],
   gitUrl: "https://github.com/anhpls/tapstack",
-  pageUrl: "https://jointapstack.vercel.app/login",
-  demoUrl: "https://jointapstack.vercel.app/demo",
+  // pageUrl: "https://jointapstack.vercel.app/login",
+  demoUrl: "https://jointapstack.vercel.app/login",
 };
 
 const projects: (ProjectCardsProps & { id: number })[] = [
