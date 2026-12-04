@@ -14,8 +14,8 @@ const featured: FeaturedProjectProps = {
     "One stack for every loyalty card you carry, from every shop, even the paper punch cards. Shops join with no app of their own to build and get a live dashboard that runs their promos and plans tomorrow overnight.",
   tech: ["SwiftUI", "Next.js", "PostgreSQL", "Supabase"],
   highlights: [
-    "An overnight planner that schedules each shop's promos, then proves what worked with a random holdout group",
-    "A live dashboard where every stamp, reward and offer used at the counter appears the moment it happens",
+    "An overnight planner that learns each shop's patterns and tunes future promos to what actually brings people back.",
+    "A live dashboard where every stamp, reward and offer used at the counter appears the moment it happens.",
     "Scan a paper punch card with the iPhone camera and its stamps move into the app, checked by the shop before they count.",
   ],
   imgUrl: "/images/tapstack/tapstack-iphone-ss.png",
