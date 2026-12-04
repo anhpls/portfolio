@@ -130,10 +130,10 @@ const education = [
     degree: "Coursework in Computer Science",
     detail: "Algorithms · Computer Architecture · Operating Systems",
   },
-  {
-    school: "California State University, Long Beach",
-    degree: "Bachelor of Fine Arts, Animation",
-  },
+  // {
+  //   school: "California State University, Long Beach",
+  //   degree: "Bachelor of Fine Arts, Animation",
+  // },
 ];
 
 const coursework = [
