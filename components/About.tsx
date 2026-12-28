@@ -137,7 +137,7 @@ const education = [
 ];
 
 const coursework = [
-  "Data Structures in C++",
+  "Data Structures",
   "Algorithms",
   "Operating Systems",
   "Computer Architecture",
