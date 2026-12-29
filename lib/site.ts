@@ -2,4 +2,4 @@
 export const EMAIL = "anh.h.duy@gmail.com";
 
 // Put your resume at public/resume.pdf. Every Resume link on the site points here.
-export const RESUME_URL = "/AnhHuynh_SWE_Resume.pdf";
+export const RESUME_URL = "/AnhHuynh_Resume.pdf";
